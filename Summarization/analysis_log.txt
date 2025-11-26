@@ -1,0 +1,43 @@
+2025-11-16 08:41:35,830 [INFO] - --- Starting Metrics Analysis Script ---
+2025-11-16 08:41:35,831 [INFO] - Downloading NLTK 'punkt' tokenizer...
+2025-11-16 08:41:36,045 [INFO] - Downloading NLTK 'punkt_tab' dependency...
+2025-11-16 08:41:36,545 [INFO] - NLTK tokenizers download complete.
+2025-11-16 08:41:36,578 [INFO] - Successfully loaded 'model_summaries_IFT.csv' (108 rows)
+2025-11-16 08:41:36,578 [INFO] - Successfully loaded 'model_summaries_0shot.csv' (108 rows)
+2025-11-16 08:41:36,578 [INFO] - Identified Model Columns: ['Qwen/Qwen3-0.6B', 'unsloth/Phi-4-mini-reasoning', 'unsloth/mistral-7b-instruct-v0.2', 'unsloth/Llama-3.2-1B-Instruct', 'unsloth/gemma-3-1b-it']
+2025-11-16 08:41:36,578 [INFO] - Using default tokenizer.
+2025-11-16 08:41:36,578 [INFO] - --- Processing IFT Dataset ---
+2025-11-16 08:41:42,781 [INFO] - Calculating BERTScore for IFT (this may take a while)...
+2025-11-16 08:41:44,168 [WARNING] - Skipping import of cpp extensions due to incompatible torch version 2.8.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+2025-11-16 08:41:57,122 [INFO] - Saved detailed metrics to 'ift_detailed_metrics.csv'
+2025-11-16 08:41:57,123 [INFO] - --- Processing Zero-Shot Dataset ---
+2025-11-16 08:42:03,266 [INFO] - Calculating BERTScore for Zero-Shot (this may take a while)...
+2025-11-16 08:42:15,115 [INFO] - Saved detailed metrics to 'zero-shot_detailed_metrics.csv'
+2025-11-16 08:42:15,116 [INFO] - 
+
+==================================================
+2025-11-16 08:42:15,116 [INFO] -       METRICS ANALYSIS SUMMARY (Higher is Better)
+2025-11-16 08:42:15,117 [INFO] - ==================================================
+
+2025-11-16 08:42:15,117 [INFO] - --- IFT Dataset Metrics Summary ---
+2025-11-16 08:42:15,120 [INFO] - 
+| Model                            | Dataset   |   Avg_BLEU |   Avg_ROUGE1_F |   Avg_ROUGE2_F |   Avg_ROUGE_L_F |   Avg_BERT_P |   Avg_BERT_R |   Avg_BERT_F1 |
+|:---------------------------------|:----------|-----------:|---------------:|---------------:|----------------:|-------------:|-------------:|--------------:|
+| Qwen/Qwen3-0.6B                  | IFT       |     0.0048 |         0.2461 |         0.0351 |          0.1399 |       0.7936 |       0.7320 |        0.7613 |
+| unsloth/Phi-4-mini-reasoning     | IFT       |     0.0017 |         0.1525 |         0.0159 |          0.0911 |       0.7742 |       0.7120 |        0.7416 |
+| unsloth/mistral-7b-instruct-v0.2 | IFT       |     0.0021 |         0.1677 |         0.0214 |          0.1024 |       0.8040 |       0.7204 |        0.7596 |
+| unsloth/Llama-3.2-1B-Instruct    | IFT       |     0.0048 |         0.2243 |         0.0300 |          0.1289 |       0.7945 |       0.7291 |        0.7601 |
+| unsloth/gemma-3-1b-it            | IFT       |     0.0043 |         0.2202 |         0.0264 |          0.1320 |       0.7762 |       0.7186 |        0.7460 |
+2025-11-16 08:42:15,120 [INFO] - 
+--- Zero-Shot Dataset Metrics Summary ---
+2025-11-16 08:42:15,121 [INFO] - 
+| Model                            | Dataset   |   Avg_BLEU |   Avg_ROUGE1_F |   Avg_ROUGE2_F |   Avg_ROUGE_L_F |   Avg_BERT_P |   Avg_BERT_R |   Avg_BERT_F1 |
+|:---------------------------------|:----------|-----------:|---------------:|---------------:|----------------:|-------------:|-------------:|--------------:|
+| Qwen/Qwen3-0.6B                  | Zero-Shot |     0.0043 |         0.2084 |         0.0237 |          0.1283 |       0.7660 |       0.7040 |        0.7332 |
+| unsloth/Phi-4-mini-reasoning     | Zero-Shot |     0.0017 |         0.0988 |         0.0094 |          0.0647 |       0.7291 |       0.6630 |        0.6936 |
+| unsloth/mistral-7b-instruct-v0.2 | Zero-Shot |     0.0035 |         0.1896 |         0.0223 |          0.1212 |       0.7878 |       0.7049 |        0.7436 |
+| unsloth/Llama-3.2-1B-Instruct    | Zero-Shot |     0.0033 |         0.1822 |         0.0212 |          0.1206 |       0.7712 |       0.6868 |        0.7259 |
+| unsloth/gemma-3-1b-it            | Zero-Shot |     0.0036 |         0.1872 |         0.0215 |          0.1278 |       0.7598 |       0.6798 |        0.7170 |
+2025-11-16 08:42:15,122 [INFO] - 
+All summary reports saved to CSV files.
+2025-11-16 08:42:15,122 [INFO] - Analysis complete. Log saved to 'analysis_log.txt'.
